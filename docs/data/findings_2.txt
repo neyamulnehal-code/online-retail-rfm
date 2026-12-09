@@ -1,0 +1,7 @@
+1. United Kingdom accounts for 85.5% of revenue; the next largest market is EIRE at 3.2%.
+2. The top 20% of customers produce 77% of customer-attributed revenue.
+3. Champions are 25.0% of customers and 68.9% of revenue.
+4. 'At risk' customers (bought often, not recently) are 14.2% of customers and 9.4% of revenue, with an average of 367 days since the last order. This is the group to contact first.
+5. 1,618 customers (3.3% of revenue) bought only once.
+6. Average cohort retention (excluding the first cohort) is 20% in month 1, 21% in month 3 and 17% in month 12. Compare these steps to see where customers drop off.
+Limit: this is one UK gift-ware retailer, many of whose customers are wholesalers, so segment sizes will not match a typical consumer shop.

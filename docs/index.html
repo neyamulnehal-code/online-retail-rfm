@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online retail: which customers to win back</title>
+  <meta name="description" content="Online retail analysis with SQL and Python: customer segments by recency, frequency and spend, monthly sales, and how quickly new customers stop buying.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar-in">
+      <div class="brand" id="brand">Data analysis project</div>
+      <div class="bar-r"><nav class="links" id="links" aria-label="Project links"></nav>
+        <div class="sws" role="group" aria-label="Accent color" id="sws"></div></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div id="err" class="err" hidden></div>
+
+    <section class="split hero">
+      <div class="rail">
+        <h1 id="hero-title">Online retail customers</h1>
+        <p class="lead" id="hero-text">Loading the results.</p>
+        <p class="small">Online Retail II (UCI): real transactions of a UK gift-ware retailer, December 2009 to December 2011.</p>
+      </div>
+      <div class="main">
+        <h2 class="h-sm">Customer list</h2>
+        <div class="ctl">
+          <label class="fld">Segment<select id="c-seg"></select></label>
+          <label class="fld">Sort by<select id="c-sort">
+            <option value="monetary">Highest total spent</option>
+            <option value="frequency">Most orders</option>
+            <option value="recency_desc">Longest since last order</option>
+            <option value="recency_asc">Most recent order</option>
+          </select></label>
+          <label class="fld">Show<select id="c-size">
+            <option value="8">8 customers</option>
+            <option value="15">15 customers</option>
+            <option value="25">25 customers</option>
+            <option value="50">50 customers</option>
+          </select></label>
+        </div>
+        <div class="ctl">
+          <label class="fld rng"><span>At least <output id="o-min">1</output> orders</span><input type="range" id="c-min" min="1" max="30" step="1" value="1"></label>
+          <button class="go sm" id="c-dl" type="button">Download list as CSV</button>
+        </div>
+        <div class="scroll">
+          <table class="t">
+            <thead><tr>
+              <th scope="col" style="width:15%">Customer</th>
+              <th scope="col" style="width:21%">Segment</th>
+              <th scope="col" class="r" style="width:12%">Orders</th>
+              <th scope="col" class="r" style="width:20%">Total spent</th>
+              <th scope="col" class="r" style="width:18%">Last order</th>
+              <th scope="col" class="r" style="width:14%">R-F-M</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="small" id="rows-empty" hidden></p>
+        <p class="small" id="rows-note"></p>
+      </div>
+    </section>
+
+    <section class="split rule">
+      <div class="rail">
+        <h2>A few customers carry the revenue</h2>
+        <p id="seg-text"></p>
+        <p class="small">Click a segment to put it in the customer list above.</p>
+      </div>
+      <div class="main">
+        <div class="key"><span><em style="background:var(--lo)"></em>Share of customers</span><span><em style="background:var(--hot)"></em>Share of revenue</span></div>
+        <div id="segs"></div>
+        <div class="small" id="seg-def"></div>
+      </div>
+    </section>
+
+    <section class="split rule">
+      <div class="rail">
+        <h2>When the money comes in</h2>
+        <p id="month-text"></p>
+        <p class="small">Revenue excludes cancellations and non-product lines such as postage and fees.</p>
+      </div>
+      <div class="main">
+        <div class="ctl">
+          <label class="fld">Measure<select id="m-metric">
+            <option value="revenue">Revenue (GBP)</option>
+            <option value="orders">Orders</option>
+            <option value="customers">Active customers</option>
+          </select></label>
+          <label class="fld">Period<select id="m-range">
+            <option value="all">All months</option>
+            <option value="12">Last 12 months</option>
+          </select></label>
+        </div>
+        <div class="read" id="m-read" aria-live="polite"></div>
+        <div id="chart"></div>
+        <div class="small">Move over the chart, or focus it and use the left and right arrow keys, to read each month.</div>
+      </div>
+    </section>
+
+    <section class="split rule">
+      <div class="rail">
+        <h2>How fast new customers stop buying</h2>
+        <p id="coh-text"></p>
+        <p class="small">Each row is the customers who first bought in that month. Each cell is the share of them who bought again N months later. Blank cells are months that have not happened yet.</p>
+      </div>
+      <div class="main">
+        <div class="ctl">
+          <label class="fld">Months shown<select id="h-cols">
+            <option value="6">6 months</option>
+            <option value="12" selected>12 months</option>
+            <option value="24">24 months</option>
+          </select></label>
+          <label class="chk"><input type="checkbox" id="h-first"> Include the first cohort in the average</label>
+        </div>
+        <div class="scroll"><table class="heat" id="heat"></table></div>
+        <div class="small" id="heat-note"></div>
+      </div>
+    </section>
+
+    <section class="split rule">
+      <div class="rail">
+        <h2>Where the revenue is earned</h2>
+        <p id="geo-text"></p>
+      </div>
+      <div class="main">
+        <div class="lab">Revenue share by country <span>(top 10, % of revenue)</span></div>
+        <div id="geo"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="next">
+    <div class="wrap split">
+      <div class="rail"><h2>What to do next</h2></div>
+      <div class="main">
+        <p class="big" id="rec-text"></p>
+        <p class="limit" id="limit-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer class="foot">Built with plain HTML, CSS and JavaScript. Every chart and table is drawn in the browser from the CSV files the notebook writes.</footer>
+  </div>
+
+  <script src="vendor/papaparse.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
