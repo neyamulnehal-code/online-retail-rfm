@@ -31,7 +31,7 @@
   })();
 
   // accent colors
-  var ACCENTS = [["Magenta", "#C81E64", "#B31B5A"], ["Teal", "#0E7C6B", "#0B6153"], ["Violet", "#6B4FC8", "#5A3FB5"], ["Rust", "#C2410C", "#A63608"]];
+  var ACCENTS = [["Lime", "#D4F04A", "#D4F04A"], ["Coral", "#FF8A6B", "#FF8A6B"], ["Sky", "#6CC4FF", "#6CC4FF"], ["Amber", "#FFC857", "#FFC857"]];
   (function () {
     var box = $("sws"), btns = [];
     function set(i) {
@@ -242,7 +242,7 @@
       var tb = el("tbody");
       function cell(v) {
         var td = el("td", "", v == null ? "" : Math.round(v) + "%");
-        if (v != null) td.style.background = "color-mix(in srgb, var(--hot) " + (v * 0.7).toFixed(0) + "%, white)";
+        if (v != null) td.style.background = "color-mix(in srgb, var(--hot) " + (4 + v * 0.26).toFixed(0) + "%, var(--panel))";
         return td;
       }
       coh.forEach(function (row, i) {
